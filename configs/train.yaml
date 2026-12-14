@@ -1,0 +1,39 @@
+model_name: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+output_dir: outputs/tiny-genz
+
+# 4-bit QLoRA — fits RTX 4060 Laptop 8GB
+load_in_4bit: true
+bnb_4bit_quant_type: nf4
+bnb_4bit_compute_dtype: float16
+bnb_4bit_use_double_quant: true
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+max_seq_length: 1024
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 2
+learning_rate: 2.0e-4
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.01
+logging_steps: 10
+save_steps: 200
+save_total_limit: 2
+seed: 42
+fp16: true
+optim: paged_adamw_8bit
+report_to: none
+
+train_file: data/processed/train.jsonl
+eval_file: data/processed/eval.jsonl
