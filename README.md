@@ -1,6 +1,7 @@
 # tiny-genz
 
 [![GitHub](https://img.shields.io/badge/github-New--Sheep%2Ftiny--genz-blue)](https://github.com/New-Sheep/tiny-genz)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-tiny--genz-yellow)](https://huggingface.co/IndianJamieVardy/tiny-genz)
 
 Fine-tune **TinyLlama 1.1B Chat** into a Gen Z–style chat model (`tiny-genz`) on a local **RTX 4060 Laptop (8GB)** using 4-bit QLoRA.
 
